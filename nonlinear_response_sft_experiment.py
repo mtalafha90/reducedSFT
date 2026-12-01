@@ -40,7 +40,7 @@ This version implements the corrections suggested after the first run:
 1. The main response variable is the signed axial dipole D(T); its magnitude
    is retained only as a secondary diagnostic.
 
-2. All main response plots include normalized curves:
+2. All main response plots include normalised curves:
 
        P_hat(T) = P(T) / P(T_ref)
 
@@ -139,7 +139,7 @@ class SFTParams:
     # BMR-pair latitudinal separation proxy [deg]
     polarity_sep_deg: float = 5.0
 
-    # Source normalization. Arbitrary because this is a normalized experiment.
+    # Source normalization. Arbitrary because this is a normalised experiment.
     source_amp: float = 1.0
 
     # Nonlinear parameters for the reference run.
@@ -163,7 +163,7 @@ class SFTParams:
     # Polar cap threshold [deg]
     polar_cap_deg: float = 60.0
 
-    # Reference amplitude for normalized plots
+    # Reference amplitude for normalised plots
     T_ref: float = 1.0
 
     # Latitude-quenching implementation.
@@ -626,7 +626,7 @@ def Q_theory(T: np.ndarray | float, p: SFTParams, case: str) -> np.ndarray | flo
 
 
 def theory_normalized(T: np.ndarray, p: SFTParams, case: str) -> np.ndarray:
-    """Normalized theoretical curve T Q(T) / [T_ref Q(T_ref)]."""
+    """Normalised theoretical curve T Q(T) / [T_ref Q(T_ref)]."""
     T = np.asarray(T, dtype=float)
     tref = p.T_ref
     numerator = T * Q_theory(T, p, case)
@@ -839,9 +839,8 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     for case in cases:
         plt.plot(results[case]["T"], results[case]["P"], "o-", label=labels[case])
     plt.axhline(0.0, linewidth=1)
-    plt.xlabel(r"Normalized cycle amplitude $T$")
-    plt.ylabel(r"Final signed axial dipole, $P(T)$")
-    plt.title(r"Signed axial-dipole response")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
+    plt.ylabel(r"Final signed axial dipole, $P(T)$ [arb. units]")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig1_main_signed_axial_dipole_response_raw.png"), dpi=200)
@@ -851,16 +850,15 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     plt.figure(figsize=(8, 5))
     for case in cases:
         plt.plot(results[case]["T"], results[case]["P_abs"], "o-", label=labels[case])
-    plt.xlabel(r"Normalized cycle amplitude $T$")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
     plt.ylabel(r"Secondary response $|D(T)|$")
-    plt.title(r"Unsigned axial-dipole response")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig1b_unsigned_axial_dipole_response.png"), dpi=200)
     plt.close()
 
     # --------------------------------------------------------
-    # Figure 2: normalized P_hat(T) with normalized theory
+    # Figure 2: normalised P_hat(T) with normalised theory
     # --------------------------------------------------------
     plt.figure(figsize=(8, 5))
     for case in cases:
@@ -868,9 +866,8 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     for case in cases:
         plt.plot(Tfine, theory_normalized(Tfine, p, case), "--", alpha=0.8, label=f"Theory: {labels[case]}")
     plt.axhline(1.0, linewidth=1)
-    plt.xlabel(r"Normalized cycle amplitude $T$")
-    plt.ylabel(r"Normalized response $\hat{P}(T)=P(T)/P(1)$")
-    plt.title(r"Normalized nonlinear response")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
+    plt.ylabel(r"Normalised response $\hat{P}(T)=P(T)/P(1)$")
     plt.legend(fontsize=7, ncol=2)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig2_normalized_response_vs_theory.png"), dpi=200)
@@ -883,9 +880,8 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     for case in cases:
         plt.plot(results[case]["T"], results[case]["R_hat"], "o-", label=labels[case])
     plt.axhline(0.0, linewidth=1)
-    plt.xlabel(r"Normalized cycle amplitude $T$")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
     plt.ylabel(r"$d\hat{P}/dT$")
-    plt.title(r"Normalized nonlinear response function")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig3_normalized_nonlinear_response.png"), dpi=200)
@@ -898,9 +894,8 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     for case in cases:
         plt.plot(results[case]["T"], results[case]["D"], "o-", label=labels[case])
     plt.axhline(0.0, linewidth=1)
-    plt.xlabel(r"Normalized cycle amplitude $T$")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
     plt.ylabel(r"Signed axial dipole $D(T)$")
-    plt.title(r"Signed axial dipole response")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig4_signed_axial_dipole_response.png"), dpi=200)
@@ -912,9 +907,8 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     plt.figure(figsize=(8, 5))
     for case in cases:
         plt.plot(results[case]["T"], results[case]["P_polar"], "o-", label=labels[case])
-    plt.xlabel(r"Normalized cycle amplitude $T$")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
     plt.ylabel(r"Polar-cap proxy")
-    plt.title(r"Polar-cap field response, secondary diagnostic")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig5_polar_cap_response_secondary.png"), dpi=200)
@@ -927,9 +921,8 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     for case in cases:
         q = Q_theory(Tfine, p, case)
         plt.plot(Tfine, q, label=labels[case])
-    plt.xlabel(r"Normalized cycle amplitude $T$")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
     plt.ylabel(r"Nonlinear efficiency $Q(T)$")
-    plt.title(r"Reduced nonlinear efficiency factors")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig6_Q_efficiency.png"), dpi=200)
@@ -946,9 +939,8 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
         Deff = D0 * Q_theory(Tfine, p, case)
         plt.plot(Tfine, Deff, label=labels[case])
     plt.axhline(1.0, linewidth=1, linestyle="--")
-    plt.xlabel(r"Normalized cycle amplitude $T$")
+    plt.xlabel(r"Normalised cycle amplitude $T$")
     plt.ylabel(r"Effective gain $D_{\rm eff}=D_0Q(T)$")
-    plt.title(r"Finite-amplitude saturation condition")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig7_effective_gain.png"), dpi=200)
@@ -968,7 +960,6 @@ def plot_results(results: Dict[str, Dict[str, np.ndarray]], p: SFTParams, outdir
     plt.axhline(0.0, linewidth=1)
     plt.xlabel("Latitude [deg]")
     plt.ylabel("Final surface field [arb. units]")
-    plt.title("Final latitude profiles: combined nonlinear case")
     plt.legend(fontsize=8)
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig8_final_profiles_combined.png"), dpi=200)
@@ -1175,7 +1166,6 @@ def make_stability_map(p: SFTParams, outdir: str) -> None:
     )
     plt.xlabel(r"Tilt-quenching strength $b_{\rm TQ}$")
     plt.ylabel(r"Latitude-quenching strength $b_{\rm LQ}$")
-    plt.title(r"Reduced-theory stability map")
     cbar = plt.colorbar()
     cbar.set_ticks([0, 1, 2])
     cbar.set_ticklabels(["No fixed point", "Stable", "Unstable/modulated"])
@@ -1198,7 +1188,6 @@ def make_stability_map(p: SFTParams, outdir: str) -> None:
     )
     plt.xlabel(r"Tilt-quenching strength $b_{\rm TQ}$")
     plt.ylabel(r"Latitude-quenching strength $b_{\rm LQ}$")
-    plt.title(r"Saturated amplitude $T_*$")
     plt.colorbar(label=r"$T_*$")
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig10_Tstar_map.png"), dpi=200)
@@ -1215,7 +1204,6 @@ def make_stability_map(p: SFTParams, outdir: str) -> None:
     )
     plt.xlabel(r"Tilt-quenching strength $b_{\rm TQ}$")
     plt.ylabel(r"Latitude-quenching strength $b_{\rm LQ}$")
-    plt.title(r"Fixed-point derivative $\mathcal{M}'(T_*)$")
     plt.colorbar(label=r"$\mathcal{M}'(T_*)$")
     plt.tight_layout()
     plt.savefig(os.path.join(outdir, "fig11_Mprime_map.png"), dpi=200)
